@@ -8,6 +8,7 @@ authors:
     given-names: Luca
   - family-names: Odone
     given-names: Francesca
+license: MIT
 preferred-citation:
   type: article
   title: "Knowledge distillation for efficient standard scanplane detection of fetal ultrasound"

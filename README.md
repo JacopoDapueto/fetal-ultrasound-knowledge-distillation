@@ -80,8 +80,20 @@ python scripts/random_search.py --config configs/handcrafted_densenet169_smallne
 
 Each script lists its arguments with `--help`. The seed is 42 by default.
 
-**The hyperparameters in `configs/` come from the code used during the work. The paper does not list
-the selected values, so they are not confirmed as the final ones, and the results can differ from the paper.**
+**The paper gives the ranges of the hyperparameters search, not the selected values, and these are no longer
+available. The values in `configs/` come from the code used during the work, so the results can differ from
+the paper.** To search again, use `scripts/random_search.py`. The ranges in the paper are:
+
+| Hyperparameter | Name in the configs | Range |
+|---|---|---|
+| λ | `alpha` (only BasicKD) | 0.1, 0.2, ..., 0.9 |
+| τ | `temperature` | 1, 2, ..., 10 |
+| β | `beta` | 1, 5, 10, 100, 200, 400, 800 |
+| weight decay | `wd` | 5e-5, 1e-5, 5e-6, 1e-6, 1e-7, 1e-8 |
+| learning rate | `lr` | 0.01, 0.001, 0.0001, 0.00005 |
+
+The lists under `search` in the configs contain the values found in the code, which are fewer for some
+hyperparameters.
 
 ### Tables and figures of the paper
 
@@ -127,8 +139,9 @@ The code was reorganised, but its behaviour was kept also where it differs from 
   7 of the 5271 test images are not evaluated. `--batch-size 7` evaluates all the test images.
 - **Normalisation.** The training images are divided by their own maximum after the augmentation,
   the validation and test images by 255.
-- **Hyperparameters search.** The search is random. Some values listed in the paper are not in the code
-  (weight decay 1e-7 and 1e-8, learning rate 5e-5).
+- **Hyperparameters search.** The paper describes a grid search, the search in the code is random. Some values
+  listed in the paper are not in the code (weight decay 1e-7 and 1e-8, learning rate 5e-5), and the
+  hand-crafted method always uses τ = 4.
 
 ## Credits
 
@@ -143,6 +156,11 @@ The code was reorganised, but its behaviour was kept also where it differs from 
   localization*, ICCV, 2017.
 
 The parts of the code adapted from other projects are listed in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+
+## Licence
+
+The code is under the [MIT licence](LICENSE), except the parts adapted from other projects, which keep their
+own licences: see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 ## Citation
 
