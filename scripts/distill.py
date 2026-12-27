@@ -1,4 +1,4 @@
-"""Train a student with BasicKD or the hand-crafted distillation of the paper."""
+"""Train a student with BasicKD, SemCKD or the hand-crafted distillation of the paper."""
 import argparse
 import os
 
@@ -7,7 +7,7 @@ import tensorflow as tf
 import tensorflow_addons as tfa
 from tensorflow import keras
 
-from fetal_kd.distillers import Distiller, HandCraftedKD
+from fetal_kd.distillers import Distiller, HandCraftedKD, SemCKD
 from fetal_kd.models import densenet, get_model, sononet
 from fetal_kd.utils.callbacks import ConfusionMatrixCallback, ConfusionMatrixMetricCallback
 from fetal_kd.utils.experiment import (add_common_arguments, create_file_writer, evaluate_model,
@@ -15,10 +15,15 @@ from fetal_kd.utils.experiment import (add_common_arguments, create_file_writer,
 from fetal_kd.utils.metrics import plot_history
 
 
-# layers of the teacher and of the student associated by the hand-crafted method
+# layers of the teacher and of the student used by the methods based on the feature maps
 def select_layers(dict_parameters, teacher, student):
 
     is_densenet = dict_parameters["teacher"] == "densenet169"
+
+    if dict_parameters["method"] == "semckd":
+        teacher_network = densenet if is_densenet else sononet
+        return teacher_network.get_layers(teacher, dict_parameters["n_layer_teacher"]), \
+            sononet.get_layers(student, dict_parameters["n_layer_student"])
 
     # select first and last layer
     if dict_parameters["associations"] == 2:
@@ -52,8 +57,15 @@ def get_distiller(dict_parameters, teacher, student, input_tensor):
     layers_teacher, layers_student = select_layers(
         dict_parameters, teacher, student)
 
-    model = HandCraftedKD(student=student, teacher=teacher, input_tensor=input_tensor,
-                          layers_teacher=layers_teacher, layers_student=layers_student)
+    arguments = {}
+    if dict_parameters["method"] == "semckd":
+        method = SemCKD
+        arguments["temperature_attention"] = dict_parameters["temperature_attention"]
+    else:
+        method = HandCraftedKD
+
+    model = method(student=student, teacher=teacher, input_tensor=input_tensor,
+                   layers_teacher=layers_teacher, layers_student=layers_student)
 
     model.compile(
         # optimizer with weight decay
@@ -69,6 +81,7 @@ def get_distiller(dict_parameters, teacher, student, input_tensor):
         alpha_2=dict_parameters["alpha_2"],
         beta=dict_parameters["beta"],
         temperature_kd=dict_parameters["temperature"],
+        **arguments
     )
     return model
 
@@ -114,7 +127,7 @@ if __name__ == "__main__":
     parser.add_argument("--teacher-weights", required=True,
                         help="weights of the teacher, from train_teacher.py or train_student.py")
     parser.add_argument(
-        "--method", choices=["basic", "handcrafted"])
+        "--method", choices=["basic", "semckd", "handcrafted"])
     parser.add_argument("--associations", type=int, choices=[2, 3],
                         help="number of associated layers, only for handcrafted")
     parser.add_argument("--epochs", type=int)
@@ -125,6 +138,8 @@ if __name__ == "__main__":
     parser.add_argument("--beta", type=float,
                         help="weight of the loss on the feature maps")
     parser.add_argument("--temperature", type=float)
+    parser.add_argument("--temperature-attention",
+                        type=float, help="only for semckd")
     dict_parameters = start_experiment(parser.parse_args())
 
     folder = get_experiment_folder(dict_parameters)

@@ -1,4 +1,4 @@
-"""Distillation of the logits and of the feature maps, used by the hand-crafted method of the paper.
+"""Distillation of the logits and of the feature maps, used by the hand-crafted method of the paper and by SemCKD.
 
 The training and test steps are adapted from the Keras example "Knowledge Distillation"
 by Kenneth Borup, https://keras.io/examples/vision/knowledge_distillation/

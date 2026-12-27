@@ -1,0 +1,31 @@
+# Table 4: SemCKD
+# The values come from the code used during the work. The paper does not list the
+# selected ones, so they are NOT confirmed as the final values of the paper.
+# No saved values were found for this teacher: these are the ones used with DenseNet169.
+name_exp: semckd_sononet64_smallnet32
+method: semckd
+teacher: sononet64
+n_filters: 32
+small_model: true
+IMG_SIZE: 224
+num_classes: 6
+batch_size: 32
+epochs: 10000
+patience: 50
+patience_lr: 30
+lr: 0.001
+wd: 0.0001
+alpha_1: 1.0
+alpha_2: 1.0
+beta: 400.0
+temperature: 4
+temperature_attention: 1
+n_layer_teacher: 3
+n_layer_student: 3
+
+# values tried in the code
+search:
+  beta: [10, 100, 200, 400, 800]
+  temperature_attention: [2, 4]
+  lr: [0.01, 0.001, 0.0001]
+  wd: [0.00001, 0.000001]

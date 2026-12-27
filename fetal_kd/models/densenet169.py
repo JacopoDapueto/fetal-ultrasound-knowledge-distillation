@@ -19,12 +19,25 @@ def get_model(dict_params, inputs, exclude_last=True, weights=None):
 
 # return all layers conv2d RELU
 def get_relu_layers(model):
+    # get all relu and then sample
     relu_list = []
     for layer in model.layers:
         if "conv" in layer.name and "relu" in layer.name:
             relu_list.append(layer)
 
     return relu_list
+
+
+# return n layers conv2d RELU evenly separated
+def get_layers(model, n):
+
+    relu_list = get_relu_layers(model)
+    if n > len(relu_list):
+        n = len(relu_list)
+
+    print("Number of layer considered (DenseNet169): ",
+          len(relu_list[::len(relu_list)//n]))
+    return relu_list[::len(relu_list)//n]
 
 
 def get_first_layer(model):
