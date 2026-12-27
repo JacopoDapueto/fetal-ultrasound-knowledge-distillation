@@ -15,7 +15,7 @@ that recognises the standard planes of fetal ultrasound. Three distillation meth
 - **Hand-crafted**, the method of the paper: logits and feature maps, with the first, the central and
   the last layer of the student associated with the corresponding layers of the teacher.
 
-Only the experiments on the public dataset are included. Experiments on private data are not.
+
 
 ## Setup
 
@@ -28,11 +28,8 @@ source venv/bin/activate       # Linux
 pip install -r requirements.txt
 ```
 
-The original experiments used TensorFlow 2.4 and 2.5, so small numerical differences are possible.
-TensorFlow 2.10 is the last version that can use the GPU on Windows; it needs
-CUDA 11.2 and cuDNN 8.1 (tested with CUDA 11.7 and cuDNN 8.8). The code also runs without a GPU, more slowly.
-A GPU with 6 GB of memory is not enough for the hand-crafted distillation from DenseNet169 with batch size 32,
-nor for SemCKD from SonoNet64, even with batch size 8.
+The original experiments used TensorFlow 2.4.
+
 
 ## Data
 
@@ -50,7 +47,7 @@ Dataset/
 ```
 
 Any other position works with `--dataset-folder`. The images are not part of this repository.
-The training and test sets are the official ones. The last 10% of the training rows is the validation set.
+The training and test sets are the official ones.
 The images are kept in memory during the training: about 8 GB of RAM are needed.
 
 ## Pretrained weights
@@ -75,8 +72,7 @@ different run than the one in the paper.
 ## Experiments
 
 All the commands are run from the main folder. The results go to `outputs/<name of the experiment>`:
-weights, plots, TensorBoard logs and `results.json`, with the accuracy and the balanced accuracy
-(mean of the diagonal of the confusion matrix) of the validation and test sets.
+weights, plots, TensorBoard logs and `results.json`, with the accuracy and the balanced accuracy of the validation and test sets.
 
 ```
 # teacher
@@ -106,18 +102,6 @@ python scripts/random_search.py --config configs/handcrafted_densenet169_smallne
 
 Every experiment has a file in `configs/` to pass with `--config`. Each script lists its arguments with `--help`. The seed is 42 by default.
 
-For SemCKD use a batch size of at least 32: in our test with 8 the loss became NaN.
-
-The values in `configs/` come from the code used during the work and may not be the final ones of the paper.
-The ranges searched in the paper are:
-
-| Hyperparameter | Name in the configs | Range |
-|---|---|---|
-| λ | `alpha` (only BasicKD) | 0.1, 0.2, ..., 0.9 |
-| τ | `temperature` | 1, 2, ..., 10 |
-| β | `beta` | 1, 5, 10, 100, 200, 400, 800 |
-| weight decay | `wd` | 5e-5, 1e-5, 5e-6, 1e-6, 1e-7, 1e-8 |
-| learning rate | `lr` | 0.01, 0.001, 0.0001, 0.00005 |
 
 ## Credits
 
@@ -125,7 +109,6 @@ The ranges searched in the paper are:
   classification of common maternal fetal ultrasound planes*, Scientific Reports, 2020.
 - SonoNet: C. F. Baumgartner et al., *SonoNet: real-time detection and localisation of fetal standard scan
   planes in freehand ultrasound*, IEEE Transactions on Medical Imaging, 2017.
-- BasicKD: G. Hinton et al., *Distilling the knowledge in a neural network*, 2015.
 - SemCKD: D. Chen et al., *Cross-layer distillation with semantic calibration*, AAAI, 2021. The projection
   of the feature maps in the hand-crafted method follows its design.
 - Grad-CAM: R. R. Selvaraju et al., *Grad-CAM: visual explanations from deep networks via gradient-based
