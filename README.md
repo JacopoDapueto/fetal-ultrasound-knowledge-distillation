@@ -53,6 +53,25 @@ Any other position works with `--dataset-folder`. The images are not part of thi
 The training and test sets are the official ones. The last 10% of the training rows is the validation set.
 The images are kept in memory during the training: about 8 GB of RAM are needed.
 
+## Pretrained weights
+
+| File | Model | Balanced test accuracy |
+|---|---|---|
+| [smallnet32_handcrafted.hdf5](weights/smallnet32_handcrafted.hdf5) | SmallNet32 distilled from DenseNet169 with the hand-crafted method | 93.02% |
+| [smallnet32.hdf5](weights/smallnet32.hdf5) | SmallNet32 without distillation | 91.27% |
+| [sononet32.hdf5](weights/sononet32.hdf5) | SonoNet32 without distillation | 91.75% |
+| [teacher_sononet64.hdf5](weights/teacher_sononet64.hdf5) | SonoNet64 (teacher) | 95.02% |
+| [teacher_densenet169.hdf5](weights/teacher_densenet169.hdf5) | DenseNet169 (teacher) | 95.55% |
+
+The files are in the folder `weights`. The accuracy is on all the 5271 test images. For example:
+
+```
+python scripts/evaluate.py --config configs/student_smallnet32.yaml --weights weights/smallnet32_handcrafted.hdf5 --batch-size 7 --sets test
+```
+
+The files of the teachers can be used with `--teacher-weights`. The weights of DenseNet169 probably come from a
+different run than the one in the paper.
+
 ## Experiments
 
 All the commands are run from the main folder. The results go to `outputs/<name of the experiment>`:

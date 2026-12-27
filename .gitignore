@@ -3,6 +3,7 @@ Dataset/
 outputs/
 *.hdf5
 *.h5
+!weights/*.hdf5
 *.zip
 
 # python
