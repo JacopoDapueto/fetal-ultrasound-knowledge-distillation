@@ -122,7 +122,7 @@ The code is under the [MIT licence](LICENSE), except the parts adapted from othe
 own licences: see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 `fetal_kd/distillers/semckd.py` is **not** under the MIT licence: it follows the
-[code of the SemCKD authors](https://github.com/DefangChen/SemCKD), which states no licence.
+[code of the SemCKD authors](https://github.com/DefangChen/SemCKD).
 
 ## Citation
 
