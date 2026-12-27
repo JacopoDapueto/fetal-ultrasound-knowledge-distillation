@@ -1,0 +1,27 @@
+# Table 5 (2 associations)
+# The values come from the code used during the work. The paper does not list the
+# selected ones, so they are NOT confirmed as the final values of the paper.
+name_exp: handcrafted_densenet169_smallnet32_2associations
+method: handcrafted
+associations: 2
+teacher: densenet169
+n_filters: 32
+small_model: true
+IMG_SIZE: 224
+num_classes: 6
+batch_size: 16
+epochs: 10000
+patience: 15
+patience_lr: 10
+lr: 0.01
+wd: 0.00001
+alpha_1: 1.0
+alpha_2: 1.0
+beta: 200.0
+temperature: 4
+
+# values tried in the code
+search:
+  beta: [1, 5, 10, 100, 200, 400, 800]
+  lr: [0.01, 0.001, 0.0001]
+  wd: [0.00005, 0.00001, 0.000005, 0.000001]

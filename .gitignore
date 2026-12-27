@@ -1,0 +1,17 @@
+# data, weights and results
+Dataset/
+outputs/
+*.hdf5
+*.h5
+*.zip
+
+# python
+__pycache__/
+*.pyc
+venv/
+.venv/
+.ipynb_checkpoints/
+
+# editors
+.idea/
+.vscode/

@@ -1,0 +1,12 @@
+# Table 2: SonoNet64 without distillation
+# The values come from the code used during the work. The paper does not list the
+# selected ones, so they are NOT confirmed as the final values of the paper.
+name_exp: student_sononet64
+architecture: sononet
+n_filters: 64
+small_model: false
+IMG_SIZE: 224
+num_classes: 6
+batch_size: 16  # also in the paper
+epochs: 600
+lr: 0.001  # also in the paper

@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Knowledge distillation for efficient standard scanplane detection of fetal ultrasound"
+authors:
+  - family-names: Dapueto
+    given-names: Jacopo
+  - family-names: Zini
+    given-names: Luca
+  - family-names: Odone
+    given-names: Francesca
+preferred-citation:
+  type: article
+  title: "Knowledge distillation for efficient standard scanplane detection of fetal ultrasound"
+  authors:
+    - family-names: Dapueto
+      given-names: Jacopo
+    - family-names: Zini
+      given-names: Luca
+    - family-names: Odone
+      given-names: Francesca
+  journal: "Medical & Biological Engineering & Computing"
+  volume: 62
+  issue: 1
+  start: 73
+  end: 82
+  year: 2024
+  doi: 10.1007/s11517-023-02881-4

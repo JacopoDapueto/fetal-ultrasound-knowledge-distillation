@@ -1,0 +1,12 @@
+# Table 3: SmallNet32 without distillation
+# The values come from the code used during the work. The paper does not list the
+# selected ones, so they are NOT confirmed as the final values of the paper.
+name_exp: student_smallnet32
+architecture: sononet
+n_filters: 32
+small_model: true
+IMG_SIZE: 224
+num_classes: 6
+batch_size: 16  # also in the paper
+epochs: 600
+lr: 0.001  # also in the paper
